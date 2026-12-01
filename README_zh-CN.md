@@ -4,7 +4,7 @@
 
 [English README](README.md) · [复现说明](REPRODUCIBILITY.md) · [运行验证记录](VALIDATION.md) · [GitHub 上传步骤](UPLOAD_TO_GITHUB.md)
 
-BandSplitFuse 使用径向软掩膜划分低频和高频成分，在低频带进行幅值门控，在高频带进行相位一致性门控，并通过零初始化残差支路保持初始融合行为。仓库提供 CDDFuse 和 DenseFuse 两种骨干网络的接入实现。
+BandSplitFuse 使用径向软掩膜划分低频和高频成分，在低频带进行幅值门控，在高频带进行相位差门控，并通过零初始化残差支路保持初始融合行为。仓库提供 CDDFuse 和 DenseFuse 两种骨干网络的接入实现。
 
 本代码包**只包含模型、训练、测试、指标评估、消融、效率和下游检测代码，不包含任何绘图或可视化脚本**，也不包含数据集、模型权重、实验日志或投稿过程文件。
 
@@ -116,7 +116,7 @@ python downstream_detection/evaluate_detection.py \
 Zhengwei Wang、Wenzhi Xia、Tao Liu、Xiuhua Zeng  
 曲靖师范学院物理与电子工程学院，智能系统与先进材料工程研究中心，云南曲靖 655011
 
-通讯作者：Zhengwei Wang（`wangzw@mail.qjnu.edu.cn`）
+通讯作者：Xiuhua Zeng（`zengxiuhua@mail.qjnu.edu.cn`）
 
 ## 发布前说明
 
