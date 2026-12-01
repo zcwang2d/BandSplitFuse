@@ -4,7 +4,7 @@
 
 [中文说明](README_zh-CN.md) · [Reproducibility](REPRODUCIBILITY.md) · [Runtime validation](VALIDATION.md) · [GitHub upload guide](UPLOAD_TO_GITHUB.md)
 
-BandSplitFuse is a lightweight feature-fusion module for infrared–visible image fusion. It separates radial frequency bands, applies amplitude gating to low frequencies and phase-consistency gating to high frequencies, and uses a zero-initialized residual branch so that training starts from the host network's additive fusion behavior.
+BandSplitFuse is a lightweight feature-fusion module for infrared–visible image fusion. It separates radial frequency bands, applies amplitude gating to low frequencies and phase-difference gating to high frequencies, and uses a zero-initialized residual branch so that training starts from the host network's additive fusion behavior.
 
 This repository contains **model, training, testing, metric-evaluation, ablation, latency, and downstream-detection code only**. It intentionally contains no plotting or visualization scripts.
 
@@ -13,7 +13,7 @@ This repository contains **model, training, testing, metric-evaluation, ablation
 ## Features
 
 - Radial soft masks for low-/high-frequency decomposition.
-- Amplitude and phase-consistency gates for cross-modal feature fusion.
+- Amplitude and phase-difference gates for cross-modal feature fusion.
 - Zero-initialized residual fusion for stable plug-and-play initialization.
 - CDDFuse integration with full two-stage training and frozen-backbone plugin training.
 - DenseFuse integration for cross-backbone evaluation.
@@ -180,7 +180,7 @@ See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for checkpoint formats, evaluation 
 Zhengwei Wang, Wenzhi Xia, Tao Liu, and Xiuhua Zeng  
 School of Physics and Electronic Engineering, Engineering Research Center of Intelligent Systems and Advanced Materials, Qujing Normal University, Qujing 655011, China
 
-Corresponding author: Zhengwei Wang (`wangzw@mail.qjnu.edu.cn`)
+Corresponding author: Xiuhua Zeng (`zengxiuhua@mail.qjnu.edu.cn`)
 
 ## Acknowledgements
 
