@@ -1,0 +1,20 @@
+name: bandsplitfuse
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Install torch/torchvision separately for the target CUDA/CPU setup.
+      - numpy
+      - h5py
+      - kornia
+      - einops
+      - opencv-python
+      - scikit-image
+      - scikit-learn
+      - scipy
+      - tqdm
+      - Pillow
+      - ultralytics
+      - pycocotools

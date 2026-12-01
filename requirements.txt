@@ -1,0 +1,14 @@
+# Install torch and torchvision separately for your CUDA/CPU setup:
+# https://pytorch.org/get-started/locally/
+numpy
+h5py
+kornia
+einops
+opencv-python
+scikit-image
+scikit-learn
+scipy
+tqdm
+Pillow
+ultralytics
+pycocotools
