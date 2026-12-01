@@ -1,14 +1,14 @@
 # BandSplitFuse
 
-**BandSplitFuse: A Lightweight Frequency-Domain Plug-and-Play Module for Infrared and Visible Image Fusion**
+**BandSplitFuse for Low-Frequency Amplitude and High-Frequency Phase-Difference Gating in Infrared and Visible Image Fusion**
 
 [中文说明](README_zh-CN.md) · [Reproducibility](REPRODUCIBILITY.md) · [Runtime validation](VALIDATION.md) · [GitHub upload guide](UPLOAD_TO_GITHUB.md)
 
 BandSplitFuse is a lightweight feature-fusion module for infrared–visible image fusion. It separates radial frequency bands, applies amplitude gating to low frequencies and phase-consistency gating to high frequencies, and uses a zero-initialized residual branch so that training starts from the host network's additive fusion behavior.
 
-This repository contains **model, training, testing, metric-evaluation, ablation, latency, and downstream-detection code**, plus small aggregated result tables for the three-seed paired validation. It intentionally contains no plotting or visualization scripts.
+This repository contains **model, training, testing, metric-evaluation, ablation, latency, and downstream-detection code only**. It intentionally contains no plotting or visualization scripts.
 
-> **Status:** research code accompanying a manuscript under review. Datasets, pretrained checkpoints, generated images, and raw logs are not included. Do not interpret the repository as a claim of state-of-the-art performance.
+> **Status:** research code accompanying a manuscript under review. Datasets, pretrained checkpoints, generated images, logs, and experiment outputs are not included. Do not interpret the repository as a claim of state-of-the-art performance.
 
 ## Features
 
@@ -19,7 +19,6 @@ This repository contains **model, training, testing, metric-evaluation, ablation
 - DenseFuse integration for cross-backbone evaluation.
 - EN, SD, SF, MI, SCD, VIF, Qabf, and SSIM evaluation.
 - Controlled ablation, latency measurement, and fixed-detector YOLOv8n evaluation.
-- Three-seed paired fine-tuning for the baseline, original module, and continuous-routing alternative.
 - Batch size 2 in BandSplitFuse training scripts for 8 GB GPU memory configurations.
 
 ## Repository layout
@@ -131,17 +130,7 @@ python run_ablation.py
 
 The runner compares `amp_only`, `phase_only`, and full modules at two cutoff values with the same frozen backbone, loss, epoch count, and random seed. Results are written to `corrected_ablation_results.txt`.
 
-### 5. Three-seed paired fine-tuning
-
-```bash
-cd CDDFuse
-python run_continuous_multiseed.py
-python summarize_three_seed.py
-```
-
-The runner compares the no-plug-in baseline, original BandSplitFuse, and continuous-routing alternative under the same 20-epoch fine-tuning protocol. It resumes matching final checkpoints instead of overwriting them. Aggregated per-seed and mean ± sample-standard-deviation tables are provided under `results/`; raw logs and checkpoints are excluded. The continuous alternative did not show a consistent additional advantage and is not the selected final model.
-
-### 6. Latency and parameter count
+### 5. Latency and parameter count
 
 ```bash
 cd CDDFuse
@@ -150,7 +139,7 @@ python measure_latency.py models/YOUR_BANDSPLITFUSE.pth --baseline models/CDDFus
 
 Optional arguments: `--iterations 30 --device cuda`.
 
-### 7. DenseFuse cross-backbone evaluation
+### 6. DenseFuse cross-backbone evaluation
 
 Place the pretrained DenseFuse autoencoder at `densefuse_pytorch-master/train_result/model_weight.pkl`, then run:
 
@@ -160,9 +149,9 @@ python train_densefuse_plugin.py 20 1e-4
 python test_densefuse.py models/YOUR_DENSEFUSE_PLUGIN.pth MSRS,TNO,RoadScene
 ```
 
-### 8. Downstream zero-shot detection
+### 7. Downstream zero-shot detection
 
-Prepare `MSRS-main/detection/{ir,vi,labels}` and the official `MSRS-main/test/vi` partition as described in `MSRS-main/README.md`, then generate fusion inputs and evaluate all methods with the same fixed detector:
+Prepare `MSRS-main/detection/{ir,vi,labels}` as described in `MSRS-main/README.md`, then generate fusion inputs and evaluate all methods with the same fixed detector:
 
 ```bash
 python CDDFuse/run_downstream_fusion.py \
@@ -172,12 +161,9 @@ python CDDFuse/run_downstream_fusion.py \
 python downstream_detection/evaluate_detection.py \
   --weights downstream_detection/yolov8n.pt \
   --device 0
-
-python downstream_detection/evaluate_heldout_detection.py \
-  --expected-count 23
 ```
 
-The first two commands reproduce the saved predictions and COCO ground truth for the original 80-image labeled subset. The final command filters those saved predictions to the 23 images explicitly present in the released MSRS test partition and reruns COCOeval without new inference. For the manuscript protocol, 48 training-partition images and nine images absent from the released train/test partitions are excluded; the retained subset contains 39 person and 12 car instances. The detector is not fine-tuned, and this small held-out study should not be generalized to the full MSRS detection benchmark without additional experiments.
+The detector is not fine-tuned. The evaluation is limited to the supplied labeled subset and should not be generalized to the full MSRS detection benchmark without additional experiments.
 
 ## Reproducibility notes
 

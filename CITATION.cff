@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying BandSplitFuse manuscript after its publication details become available."
+title: "BandSplitFuse for Low-Frequency Amplitude and High-Frequency Phase-Difference Gating in Infrared and Visible Image Fusion"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhengwei
+  - family-names: Xia
+    given-names: Wenzhi
+  - family-names: Liu
+    given-names: Tao
+  - family-names: Zeng
+    given-names: Xiuhua
+date-released: 2026-11-08

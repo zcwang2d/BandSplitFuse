@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments and editors
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Training and test data
+*.h5
+*.hdf5
+CDDFuse/MSRS_train/*
+!CDDFuse/MSRS_train/ir/
+!CDDFuse/MSRS_train/vi/
+CDDFuse/MSRS_train/ir/*
+!CDDFuse/MSRS_train/ir/.gitkeep
+CDDFuse/MSRS_train/vi/*
+!CDDFuse/MSRS_train/vi/.gitkeep
+CDDFuse/test_img/*
+!CDDFuse/test_img/.gitkeep
+CDDFuse/data/*
+!CDDFuse/data/.gitkeep
+MSRS-main/detection/*
+!MSRS-main/detection/.gitkeep
+
+# Model weights
+*.pth
+*.pt
+*.pkl
+*.ckpt
+CDDFuse/models/*
+!CDDFuse/models/.gitkeep
+densefuse_pytorch-master/models/*
+!densefuse_pytorch-master/models/.gitkeep
+densefuse_pytorch-master/train_result/*
+!densefuse_pytorch-master/train_result/.gitkeep
+
+# Generated results and logs
+*.log
+*.out
+CDDFuse/test_result/*
+!CDDFuse/test_result/.gitkeep
+CDDFuse/test_result_plugin/*
+!CDDFuse/test_result_plugin/.gitkeep
+densefuse_pytorch-master/test_result/*
+!densefuse_pytorch-master/test_result/.gitkeep
+downstream_detection/fused/*
+!downstream_detection/fused/.gitkeep
+downstream_detection/predictions/*
+!downstream_detection/predictions/.gitkeep
+downstream_detection/detection_results*.json
+downstream_detection/detection_results*.csv
+downstream_detection/fusion_metadata.json
+downstream_detection/msrs_detection_coco.json
+CDDFuse/corrected_ablation_*.txt
+CDDFuse/corrected_ablation_*.log
+
+# Archives and large media
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.mp4
+*.avi
